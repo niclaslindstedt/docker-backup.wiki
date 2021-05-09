@@ -16,13 +16,13 @@ Enables pruning of old backups. If this is disabled (by setting it to any value 
 
 ## `CRON_LTS`
 
-Default: `0 9 * * *`
+Default: `0 9 * * *` (at 9:00 am every day)
 
 The cron schedule that triggers the `store` script, which will copy the *latest* backup of each folder in the `/volumes` directory to the `/lts` directory for long-term storage.
 
 ## `CRON_PRUNE`
 
-Default: `0 3 * * *`
+Default: `0 3 * * *` (at 3:00 am every day)
 
 The cron schedule that triggers the `prune` script, which will purge old backups (as determined by `KEEP_BACKUPS_FOR_DAYS`) and prune backups from the long-term storage, configured using the environment variables below.
 
