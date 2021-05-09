@@ -6,7 +6,11 @@ Variable | Default | Description
 `CRON_LTS` | `0 9 * * *` | Cron schedule for copying backups to the long-term storage folder.
 `CRON_PRUNE` | `0 3 * * *` | Cron schedule for pruning backups.
 
+### Cron Format
+
 The crontab string is broken down into `<minute> <hour> <day> <month> <day of week>`. See [Crontab.guru](https://crontab.guru/) for more information and construct your own crontab string.
+
+### Changing the default
 
 Simply add the cron environment variable you wish to change in your docker-compose file:
 
