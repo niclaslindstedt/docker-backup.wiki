@@ -18,7 +18,7 @@ services:
       - CREATE_CHECKSUMS=false
 ```
 
-# Configuration
+# General
 
 ## `ARCHIVE_TYPE`
 
@@ -35,6 +35,14 @@ Default: `30`
 The amount of gigabytes that the backup script should respect before creating a new backup.
 
 The `backup` script will estimate how much disk space the backup will require, and check whether the `/backup` directory can handle the backup without exceeding this limit. If the backup cannot be created without exceeding the limit, it will remove the oldest backup in the `/backup` directory to make space for the new backup.
+
+## `TZ`
+
+Default: `UTC`
+
+The timezone used for setting timestamps on the backups.
+
+See [Wikipedia](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) for a comprehensive list of timezones (*TZ database name*).
 
 ## `ASSUME_YES`
 
