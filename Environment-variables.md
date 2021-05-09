@@ -1,7 +1,3 @@
-The backup system is configured using environment variables.
-
-## Changing an environment variable
-
 To change an environment variable, simply assign it a new value in the `environment:` section of your `docker-compose.yml`.
 
 Example of how to set the `CREATE_CHECKSUMS` environment variable to `false`:
@@ -22,13 +18,6 @@ services:
 
 # Configuration
 
-Variable | Default | Description
---- | --- | ---
-`ASSUME_YES` | `false` | Set to 'true' to always assume yes when asking for confirmation.
-`MINIMUM_FREE_SPACE` | `30` | Set to how many gigabytes of storage you want to keep free.
-`PROJECT_NAME` | | The name of the project folder (used for naming containers with docker-compose).
-`PAUSE_CONTAINERS` | | The names of the containers that should be stopped before backing up & restoring. Comma-separated list.
-
 ## `ARCHIVE_TYPE`
 
 Default: `tgz`
@@ -36,6 +25,22 @@ Default: `tgz`
 The type of archive you want your backups to be stored using.
 
 Should be one of the following: `tgz` `zip` `rar` `7z`
+
+## `MINIMUM_FREE_SPACE`
+
+Default: `30`
+
+The amount of gigabytes that the backup script should respect before creating a new backup.
+
+The `backup` script will estimate how much disk space the backup will require, and check whether the `/backup` directory can handle the backup without exceeding this limit. If the backup cannot be created without exceeding the limit, it will remove the oldest backup in the `/backup` directory to make space for the new backup.
+
+## `ASSUME_YES`
+
+Default: `false`
+
+Set to `true` if you don't want the scripts to ask for your confirmation, e.g. when restoring a backup.
+
+Useful for automation.
 
 # Scheduling
 
@@ -116,6 +121,8 @@ If this is set to e.g. `12`, the long-term backups in `/lts` will be kept for a 
 
 # Encryption
 
+If you're storing your backups on systems that you do not trust, you should definitely encrypt your backups.
+
 ## `ENCRYPT_ARCHIVES`
 
 Default: `false`
@@ -144,7 +151,29 @@ Default: `true`
 
 Enables the verification of checksums (when available). If a checksum is not valid, the backup will not be restored (to prevent it messing up your data).
 
+# Container management
+
+If you're running a database or similar, you might want the backup script to stop the database container before performing a backup.
+
+This functionality is experimental and should _not_ be used for production systems.
+
+## `PROJECT_NAME`
+
+This variable is used to help the `backup` script understand what the Docker containers running is named.
+
+If the folder containing your `docker-compose.yml` file is named `my_project`, you should set the `PROJECT_NAME` variable to `my_project`.
+
+It will then assume that all containers running in this project are called `my_project_<service_name>_1`.
+
+## `PAUSE_CONTAINERS`
+
+A list of container names (comma-separated) that should be paused during backup.
+
+If this is set to e.g. `mysql, game-engine` it will pause containers `mysql` and `game-engine` before making a backup.
+
 # Verbosity
+
+The following variables adjust the amount of information that is sent to the standard output.
 
 ## `VERBOSE`
 
