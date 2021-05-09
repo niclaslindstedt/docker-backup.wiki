@@ -1,3 +1,5 @@
+Settings in `docker-backup` are changed using environment variables.
+
 To change an environment variable, simply assign it a new value in the `environment:` section of your `docker-compose.yml`.
 
 Example of how to set the `CREATE_CHECKSUMS` environment variable to `false`:
