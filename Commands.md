@@ -1,4 +1,4 @@
-You can use `docker-compose exec backup <command>` to run the following commands inside the container:
+You can use `docker-compose exec backup <command>` to run the following commands inside the backup container (this assumes you named the backup service `backup` in your `docker-compose.yml`):
 
 Command | Description
 --- | ---
