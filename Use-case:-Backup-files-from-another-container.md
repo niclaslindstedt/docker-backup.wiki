@@ -28,4 +28,4 @@ volumes:
   nginx-config:
 ```
 
-The backup container will then create backups of the `nginx-volume` according to the [[ cron schedule | Scheduling Backups ]] and place them in the `/mnt/data/backups` folder. The backups will then be copied (and pruned) for long-term storage to `/mnt/nas/backups`.
+The backup container will then create backups of the `nginx-volume` according to the [[ cron schedule | Environment-variables#scheduling ]] and place them in the `/mnt/data/backups` folder. The backups will then be copied (and pruned) for long-term storage to `/mnt/nas/backups`.
