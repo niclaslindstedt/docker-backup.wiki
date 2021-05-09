@@ -13,5 +13,5 @@ services:
       - /mnt/data/backups:/backup
       - /mnt/nas/backups:/lts
     environment:
-      - TZ: Europe/Stockholm
+      - TZ=Europe/Stockholm
 ```
