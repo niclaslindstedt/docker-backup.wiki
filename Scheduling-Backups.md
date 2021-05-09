@@ -26,7 +26,7 @@ services:
   backup:
     image: niclaslindstedt/docker-backup:latest
     environment:
-      - CRON_BACKUP=*/10 * * * *
+      - CRON_BACKUP: */10 * * * *
     volumes:
       - nginx-config:/volumes/nginx-config
 ```
