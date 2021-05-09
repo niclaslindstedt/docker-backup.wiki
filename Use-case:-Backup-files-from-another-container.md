@@ -26,4 +26,4 @@ volumes:
   nginx-config:
 ```
 
-The backup container will then create backups of the `nginx-volume` according to the [cron schedule](Scheduling Backups).
+The backup container will then create backups of the `nginx-volume` according to the [[ cron schedule | Scheduling Backups ]].
