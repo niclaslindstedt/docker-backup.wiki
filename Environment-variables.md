@@ -1,28 +1,4 @@
-Here is a list of the available environment variables that lets you modify the behaviour of `docker-backup`.
-
-Variable | Default | Description
---- | --- | ---
-`ENABLE_LTS` | `true` | Set to 'false' to disable long-term storage.
-`ENABLE_PRUNE` | `true` | Set to 'false' to disable purging of old backups.
-`CRON_BACKUP` | `0 5 * * *` | Cron schedule for creating backups of all volumes.
-`CRON_LTS` | `0 9 * * *` | Cron schedule for copying backups to the long-term storage folder.
-`CRON_PRUNE` | `0 3 * * *` | Cron schedule for pruning backups.
-`VERBOSE` | `false` | Set to 'true' to enable extra verbose logging.
-`DEBUG` | `false` | Set to 'true' to enable debug logging.
-`ASSUME_YES` | `false` | Set to 'true' to always assume yes when asking for confirmation.
-`ARCHIVE_TYPE` | `tgz` | Use this archive type for storage, one of: `tgz` `zip` `rar` `7z`
-`ENCRYPT_ARCHIVES` | `false` | Encrypt archives using AES-256 CBC.
-`ENCRYPTION_PASSWORD` | | Set a password to encrypt (and decrypt) files with.
-`KEEP_BACKUPS_FOR_DAYS` | `30` | Set to how many days you want to keep backups in the short-term backup folder.
-`KEEP_LTS_FOR_MONTHS` | `6` | Set to how long you want to keep long-term storage backups.
-`KEEP_DAILY_AFTER_HOURS` | `24` | The breakpoint (in hours) for when hourly backups turn into daily.
-`KEEP_WEEKLY_AFTER_DAYS` | `14` | The breakpoint (in days) for when daily backups turn into weekly.
-`KEEP_MONTHLY_AFTER_WEEKS` | `4` | The breakpoint (in weeks) for when weekly backups turn into monthly.
-`MINIMUM_FREE_SPACE` | `30` | Set to how many gigabytes of storage you want to keep free.
-`CREATE_CHECKSUMS` | `true` | Set to 'false' to disable creation of checksums (sfv).
-`VERIFY_CHECKSUMS` | `true` | Set to 'false' to disable checksum (sfv) verification before restoring a backup and after copying a backup to long-term storage.
-`PROJECT_NAME` | | The name of the project folder (used for naming containers with docker-compose).
-`PAUSE_CONTAINERS` | | The names of the containers that should be stopped before backing up & restoring. Comma-separated list.
+The backup system is configured using environment variables.
 
 ## Changing an environment variable
 
@@ -43,3 +19,141 @@ services:
     environment:
       - CREATE_CHECKSUMS=false
 ```
+
+# Configuration
+
+Variable | Default | Description
+--- | --- | ---
+`ASSUME_YES` | `false` | Set to 'true' to always assume yes when asking for confirmation.
+`MINIMUM_FREE_SPACE` | `30` | Set to how many gigabytes of storage you want to keep free.
+`PROJECT_NAME` | | The name of the project folder (used for naming containers with docker-compose).
+`PAUSE_CONTAINERS` | | The names of the containers that should be stopped before backing up & restoring. Comma-separated list.
+
+## `ARCHIVE_TYPE`
+
+Default: `tgz`
+
+The type of archive you want your backups to be stored using.
+
+Should be one of the following: `tgz` `zip` `rar` `7z`
+
+# Scheduling
+
+## `CRON_BACKUP`
+
+Default: `0 5 * * *` (at 5:00 am every day)
+
+The cron schedule that triggers the `backup` script, which will create backups of *all* folders inside the `/volumes` directory.
+
+## `CRON_LTS`
+
+Default: `0 9 * * *` (at 9:00 am every day)
+
+The cron schedule that triggers the `store` script, which will copy the *latest* backup of each folder in the `/volumes` directory to the `/lts` directory for long-term storage.
+
+## `CRON_PRUNE`
+
+Default: `0 3 * * *` (at 3:00 am every day)
+
+The cron schedule that triggers the `prune` script, which will purge old backups (as determined by `KEEP_BACKUPS_FOR_DAYS`) and prune backups from the long-term storage, configured using the environment variables below.
+
+
+# Backup pruning
+
+To efficiently use your disk space, you might want to prune your older backups so that you don't keep one backup per hour for backups that are years old.
+
+Use the environment variables below to tweak backup pruning to fit your needs.
+
+## `ENABLE_LTS`
+
+Default: `true`
+
+Enables the long-term storage functionality. If this is disabled (by setting it to any value other than `true`), no backups will be copied to the `/lts` folder, and thus they will only be kept as long as the `KEEP_BACKUPS_FOR_DAYS` variable dictates.
+
+## `ENABLE_PRUNE`
+
+Default: `true`
+
+Enables pruning of old backups. If this is disabled (by setting it to any value other than `true`), no backups will ever be removed by the prune script.
+
+## `KEEP_BACKUPS_FOR_DAYS`
+
+Default: `30`
+
+Determines for how many days you wish to keep backups in the `/backup` directory. Since the backup cron schedule can be set to any interval, this directory can become large quite quickly.
+
+If this is set to e.g. `30`, the prune script will remove any backups in the `/backup` folder that is older than 30 days. If you take backups often and/or your backups are large in size, you might want to reduce this number to save disk space.
+
+## `KEEP_DAILY_AFTER_HOURS`
+
+Default: `24`
+
+Once a backup is this old (in hours), the prune script will start removing all backups except for the *first* backup of the day.
+
+If this is set to `24`, any backups copied to `/lts` (as determined by the `CRON_LTS` variable) will be kept for a minimum of **24 hours**.
+
+## `KEEP_WEEKLY_AFTER_DAYS`
+
+Default: `14`
+
+Once a backup is this old (in days), the prune script will start removing all backups except for the *first* backup of the week.
+
+**Note:** The script counts *Monday* as the first day of the week.
+
+## `KEEP_MONTHLY_AFTER_WEEKS`
+
+Default: `4`
+
+Once a backup is this old (in weeks), the prune script will start removing all backups except for the *first* backup of the month.
+
+## `KEEP_LTS_FOR_MONTHS`
+
+Default: `6`
+
+The amount of months to keep long-term backups.
+
+If this is set to e.g. `12`, the long-term backups in `/lts` will be kept for a maximum of 12 months, and then they will be deleted.
+
+# Encryption
+
+## `ENCRYPT_ARCHIVES`
+
+Default: `false`
+
+Set this to `true` if you want to have your backups encrypted with AES-256 CBC encryption. If you want to restore your backups, you should use the `restore` script, and _do not change the filename of your backup_ or the system might not automatically understand that your backup was encrypted during backup.
+
+An encrypted backup will have an `.enc` file extension.
+
+## `ENCRYPTION_PASSWORD`
+
+If you're using encryption (above), you need to set a password. Keep in mind that this password will currently be stored in clear text on your backup host. Encrypting backups is currently mainly a way of protecting them if you keep them stored in a different location (e.g. long-term storage in S3).
+
+# Integrity
+
+To make sure your backups have intact integrity, you should enable the creation and verification of checksums.
+
+## `CREATE_CHECKSUMS`
+
+Default: `true`
+
+Enables the creation of checksums (`.sfv` files) during backup. Will create an `.sfv` file for both your backup and your encrypted backup (if you use encrypted backups), and verify them both when restoring them.
+
+## `VERIFY_CHECKSUMS`
+
+Default: `true`
+
+Enables the verification of checksums (when available). If a checksum is not valid, the backup will not be restored (to prevent it messing up your data).
+
+# Verbosity
+
+## `VERBOSE`
+
+Default: `false`
+
+Set to `true` to enable extra verbose logging. This will be useful only for helping in understanding the backup process.
+
+## `DEBUG`
+
+Default: `false`
+
+Set to `true` to enable debug logging. This will only be useful if you are a developer. Otherwise it will just be cluttering your output with garbage.
