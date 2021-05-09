@@ -3,7 +3,7 @@ The following commands are available for use inside the backup container:
 Command | Description
 --- | ---
 `backup` | Backup all volumes.
-`backup <volume>` | Backup a specific volume.
+`backup <volume>` | Backup a specific volume (the name of the folder inside `/volumes`).
 `store` | Copies the latest backups to the long-term storage location.
 `prune` | Prunes old backups from the backup location.
 `restore` | Restores all volumes to their latest backups.
