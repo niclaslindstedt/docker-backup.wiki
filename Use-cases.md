@@ -147,3 +147,36 @@ volumes:
 ## Limitations
 
 This will only work if the FTP server's root folders match the folders in the `/volumes` directory.
+
+# Pause other Docker containers during backup
+
+You want to pause other Docker containers during startup to prevent files from being written to the volume while backing up.
+
+## Solution
+
+Set the [[ PROJECT_NAME | Environment-variables#project_name ]] and [[ PAUSE_CONTAINERS | Environment-variables#pause_containers ]] variables to match your compose project name (i.e. the folder that contains the `docker-compose.yml` file you are running) and the names of the services you want to pause.
+
+You will also need to mount `/var/run/docker.sock` at `/var/run/docker.sock` as seen below in the `volumes` section.
+
+In the example below, the service to be paused is named `sample-app-1`:
+
+```
+version: '3'
+
+services:
+  sample-app:
+    image: bash
+    command: bash -c "while true; do echo \"$$(date)\" > /data/$$(date +\"%s\"); sleep 13; done"
+    volumes:
+      - ./data:/data
+
+  backup:
+    build: ..
+    environment:
+      - CRON_BACKUP=* * * * *
+      - PROJECT_NAME=docker-backup
+      - PAUSE_CONTAINERS=sample-app
+    volumes:
+      - ./data:/volumes/sample-app
+      - /var/run/docker.sock:/var/run/docker.sock
+```
