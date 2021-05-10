@@ -78,6 +78,41 @@ services:
 
 The backup container will then create backups of the `/home/niclas/Documents` folder according to the [[ cron schedule | Environment-variables#scheduling ]] and place them in the `/mnt/data/backups` folder. The backups will then be copied (and pruned) for long-term storage to `/mnt/nas/backups`.
 
+# Backup files to an S3 bucket
+
+You want your long-term storage backups to be backed up to an S3 bucket instead of being copied to a local folder.
+
+## Solution
+
+Use the [elementar/s3-volume](https://github.com/elementar/docker-s3-volume) image and mount a shared volume:
+
+```
+version: '3'
+
+services:
+  s3:
+    image: elementar/s3-volume
+    command: /data s3://${S3_BUCKET_NAME}
+    environment:
+      - BACKUP_INTERVAL=${S3_BACKUP_INTERVAL} # in minutes
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+    volumes:
+      - s3-volume:/data
+
+  backup:
+    image: niclaslindstedt/docker-backup:latest
+    volumes:
+      - sample-app-data:/volumes/sample-app-1
+      - /mnt/data/backups:/backup
+      - s3-volume:/lts
+
+volumes:
+  s3-volume:
+```
+
+This will read settings from the `.env` file (make a copy of `.env.example` and change the values).
+
 # Backup files to an FTP server
 
 You want your long-term storage backups to be backed up to an FTP server instead of being copied to a local folder.
