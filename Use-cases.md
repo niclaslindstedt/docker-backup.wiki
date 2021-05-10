@@ -158,7 +158,7 @@ Set the [[ PROJECT_NAME | Environment-variables#project_name ]] and [[ PAUSE_CON
 
 You will also need to mount `/var/run/docker.sock` at `/var/run/docker.sock` as seen below in the `volumes` section.
 
-In the example below, the service to be paused is named `sample-app-1`:
+**CAUTION**: You should only mount the Docker socket if you trust the code you're running. You should inspect this repository before continuing with this.
 
 ```
 version: '3'
