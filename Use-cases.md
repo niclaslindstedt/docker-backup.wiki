@@ -168,14 +168,14 @@ services:
     image: bash
     command: bash -c "while true; do echo \"$$(date)\" > /data/$$(date +\"%s\"); sleep 13; done"
     volumes:
-      - ./data:/data
+      - ./data:/data # host-mounted folder
 
   backup:
-    build: ..
+    image: niclaslindstedt/docker-backup:latest
     environment:
-      - PROJECT_NAME=docker-backup
-      - PAUSE_CONTAINERS=sample-app
+      - PROJECT_NAME=docker-backup # should be set to the parent folder of the compose file (this file)
+      - PAUSE_CONTAINERS=sample-app # these containers will be paused
     volumes:
       - ./data:/volumes/sample-app
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock # to be able to shut down other containers
 ```
