@@ -173,7 +173,6 @@ services:
   backup:
     build: ..
     environment:
-      - CRON_BACKUP=* * * * *
       - PROJECT_NAME=docker-backup
       - PAUSE_CONTAINERS=sample-app
     volumes:
