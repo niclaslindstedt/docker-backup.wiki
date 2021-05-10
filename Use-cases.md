@@ -77,3 +77,38 @@ services:
 ```
 
 The backup container will then create backups of the `/home/niclas/Documents` folder according to the [[ cron schedule | Environment-variables#scheduling ]] and place them in the `/mnt/data/backups` folder. The backups will then be copied (and pruned) for long-term storage to `/mnt/nas/backups`.
+
+# Backup files to an FTP server
+
+You want your long-term storage backups to be backed up to an FTP server instead of being copied to a local folder.
+
+## Solution
+
+Create a volume using the [curlftpfs plugin](https://github.com/Valuya/docker-volume-curlftpfs):
+
+```
+docker plugin install valuya/curlftpfs:next
+docker volume create -d valuya/curlftpfs:next -o address=<ip:port> -o credentials=<user:password> ftp-volume
+```
+
+Now simply mount it at `/lts` in your backup container, and you're done.
+
+```
+version: '3'
+
+services:
+  backup:
+    image: niclaslindstedt/docker-backup:latest
+    volumes:
+      - /home/niclas/Documents:/volumes/my-documents
+      - /mnt/data/backups:/backup
+      - ftp-volume:/lts
+
+volumes:
+  ftp-volume:
+    extenal: true
+```
+
+## Limitations
+
+This will only work if the FTP server's root corresponds to the `/volumes` directory (i.e. the FTP's server need to have subfolders that match the folders in the `/volumes` directory).
