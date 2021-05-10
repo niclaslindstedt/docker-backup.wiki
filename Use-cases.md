@@ -111,4 +111,4 @@ volumes:
 
 ## Limitations
 
-This will only work if the FTP server's root corresponds to the `/volumes` directory (i.e. the FTP's server need to have subfolders that match the folders in the `/volumes` directory).
+This will only work if the FTP server's root folders match the folders in the `/volumes` directory.
