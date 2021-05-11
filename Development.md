@@ -9,8 +9,8 @@ lib/                           # contains most of the actual code
   entrypoint/                  # contains the functions used by the entrypoint.sh script
   prune/                       # contains the functions used by the prune.sh script
   store/                       # contains the functions used by the store.sh script
-  tests/                       # contains the testing suite
-    specs/                     # contains the test specifications (ordered by tested functions mostly)
+tests/                         # contains the testing suite
+  specs/                       # contains the test specifications (ordered by tested functions mostly)
 samples/                       # contains docker-compose files to demonstrate functionality
 ```
 
@@ -22,10 +22,10 @@ lib/common/_constants.sh       # useful constants that can be used in e.g. time 
 lib/entrypoint/cronjobs.sh     # this is where cron jobs are setup during startup
 lib/entrypoint/permissions.sh  # this is where we verify we have the correct permissions
 lib/entrypoint/settings.sh     # this is where we list settings on startup -- update if you add more settings
-lib/tests/assertions.sh        # test assertions -- update if you need more assertions
-lib/tests/common.sh            # common test functionality
-lib/tests/run-tests.sh         # entrypoint for running tests
-lib/tests/specs/__helpers.sh   # functions that are run before each test -- update if you need more setup for all tests
+tests/assertions.sh            # test assertions -- update if you need more assertions
+tests/common.sh                # common test functionality
+tests/run-tests.sh             # entrypoint for running tests
+tests/specs/__helpers.sh.      # functions that are run before each test -- update if you need more setup for all tests
 docker-compose.test.yml        # the compose file used for running tests
 docker-compose.yml             # the compose file used for trying out new functionality
 Dockerfile                     # the Dockerfile used for building images and running tests
@@ -62,7 +62,7 @@ When you're done, you might want to do a `docker-compose up` in the project root
 
 The recommended way to develop is to write tests for your code.
 
-To create a test, create a new file for your function at `./lib/tests/specs/<function>_spec.sh`
+To create a test, create a new file for your function at `./tests/specs/<function>_spec.sh`
 
 The file should look something like this:
 
@@ -108,7 +108,7 @@ assert_false | Given variable is false (`"false"`)
 assert_true | Given variable is true (`"true"`)
 assert_equals | Given variable is equal to given value
 
-If you need more assertions for your tests, write new assertions in `lib/tests/assertions.sh`.
+If you need more assertions for your tests, write new assertions in `./tests/assertions.sh`.
 
 Take inspiration from how other assertions are written.
 
@@ -116,7 +116,7 @@ Take inspiration from how other assertions are written.
 
 To run the entire test suite, navigate to the project root and run `./run-tests.sh`.
 
-This will create a fresh docker container and run all tests contained in `lib/tests/specs/`.
+This will create a fresh docker container and run all tests contained in `./tests/specs/`.
 
 If you only wish to run a certain set of tests (one `spec` file). Simply specify that spec as a parameter:
 
@@ -124,7 +124,7 @@ If you only wish to run a certain set of tests (one `spec` file). Simply specify
 ./run-tests.sh get_backups_spec
 ```
 
-This will run all tests contained in `lib/tests/specs/get_backups_spec.sh`.
+This will run all tests contained in `./tests/specs/get_backups_spec.sh`.
 
 If you only want to run one specific test, specify the name of that test function:
 
@@ -132,6 +132,6 @@ If you only want to run one specific test, specify the name of that test functio
 ./run-tests.sh test__get_backups__does_not_list_sfv_files
 ```
 
-This will run the `test__get_backups__does_not_list_sfv_files()` function in the `lib/tests/specs/get_backups_spec.sh` file.
+This will run the `test__get_backups__does_not_list_sfv_files()` function in the `./tests/specs/get_backups_spec.sh` file.
 
 The test runner knows to look for defined functions when given a parameter that starts with `test__` so you don't need to know where a test is located, just what the test function is called. This is useful when running the entire test suite and you get a list of failed tests at the end of the test session.
