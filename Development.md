@@ -12,10 +12,6 @@ lib/                           # contains most of the actual code
   tests/                       # contains the testing suite
     specs/                     # contains the test specifications (ordered by tested functions mostly)
 samples/                       # contains docker-compose files to demonstrate functionality
-docker-compose.test.yml        # the compose file used for running tests
-docker-compose.yml             # the compose file used for trying out new functionality
-Dockerfile                     # the Dockerfile used for building images and running tests
-run-tests.sh                   # the entrypoint to running tests locally
 ```
 
 Here are some key files you need to take note of:
@@ -30,6 +26,10 @@ lib/tests/assertions.sh        # test assertions -- update if you need more asse
 lib/tests/common.sh            # common test functionality
 lib/tests/run-tests.sh         # entrypoint for running tests
 lib/tests/specs/__helpers.sh   # functions that are run before each test -- update if you need more setup for all tests
+docker-compose.test.yml        # the compose file used for running tests
+docker-compose.yml             # the compose file used for trying out new functionality
+Dockerfile                     # the Dockerfile used for building images and running tests
+run-tests.sh                   # the entrypoint to running tests locally
 ```
 
 When developing, you might want to create the following folders:
