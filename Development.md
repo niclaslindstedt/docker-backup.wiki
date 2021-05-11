@@ -71,20 +71,24 @@ The file should look something like this:
 
 for f in "$APP_PATH"/common/*; do . "$f"; done
 
-test__my_testfunction__returns_somevalue() {
-  test_begin "my_testfunction returns somevalue"
+test__contains_numeric_date__returns_true_if_valid_date() {
+  test_begin "contains_numeric_date returns true if valid date"
+
+  # Arrange
+  backup_filename="backup-test-backup-20140517223559.tgz"
+  result=false
 
   # Act
-  result=$(my_testfunction)
+  contains_numeric_date "$backup_filename" && result=true
 
   # Assert
-  assert_equals "somevalue" "$result"
+  assert_true "$result"
 }
 ```
 
 All files begin with the shebang (`#!/bin/bash`) followed by the for-loop that includes the common functions.
 
-This test assumes that your function (`my_testfunction`) is specified in some file in `lib/common/`.
+This test assumes that the function (`contains_numeric_date`) is specified in some file in `lib/common/`.
 
 ## Assertions
 
