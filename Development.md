@@ -3,19 +3,19 @@ If you want to help out with development, this page will describe how you can co
 ## Project structure
 
 ```
-lib/                    # contains most of the actual code
-  backup/               # contains the functions used by the backup.sh script
-  common/               # contains most of the functions used by the different scripts
-  entrypoint/           # contains the functions used by the entrypoint.sh script
-  prune/                # contains the functions used by the prune.sh script
-  store/                # contains the functions used by the store.sh script
-  tests/                # contains the testing suite
-    specs/              # contains the test specifications (ordered by tested functions mostly)
-samples/                # contains docker-compose files to demonstrate functionality
-docker-compose.test.yml # the compose file used for running tests
-docker-compose.yml      # the compose file used for trying out new functionality
-Dockerfile              # the Dockerfile used for building images and running tests
-run-tests.sh            # the entrypoint to running tests locally
+lib/                           # contains most of the actual code
+  backup/                      # contains the functions used by the backup.sh script
+  common/                      # contains most of the functions used by the different scripts
+  entrypoint/                  # contains the functions used by the entrypoint.sh script
+  prune/                       # contains the functions used by the prune.sh script
+  store/                       # contains the functions used by the store.sh script
+  tests/                       # contains the testing suite
+    specs/                     # contains the test specifications (ordered by tested functions mostly)
+samples/                       # contains docker-compose files to demonstrate functionality
+docker-compose.test.yml        # the compose file used for running tests
+docker-compose.yml             # the compose file used for trying out new functionality
+Dockerfile                     # the Dockerfile used for building images and running tests
+run-tests.sh                   # the entrypoint to running tests locally
 ```
 
 Here are some key files you need to take note of:
@@ -35,9 +35,9 @@ lib/tests/specs/__helpers.sh   # functions that are run before each test -- upda
 When developing, you might want to create the following folders:
 
 ```
-backups/                # used by some test compose files for storing backups
-data/                   # used by some test compose files for storing data
-lts/                    # used by some test compose files for long-term storage
+backups/                       # used by some test compose files for storing backups
+data/                          # used by some test compose files for storing data
+lts/                           # used by some test compose files for long-term storage
 ```
 
 Make sure you (the main user with uid:gid of 1000:1000) have read & write access to these folders.
