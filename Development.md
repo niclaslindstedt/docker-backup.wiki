@@ -135,3 +135,13 @@ If you only want to run one specific test, specify the name of that test functio
 This will run the `test__get_backups__does_not_list_sfv_files()` function in the `./tests/specs/get_backups_spec.sh` file.
 
 The test runner knows to look for defined functions when given a parameter that starts with `test__` so you don't need to know where a test is located, just what the test function is called. This is useful when running the entire test suite and you get a list of failed tests at the end of the test session.
+
+### Test tips
+
+Some advice when writing tests:
+
+* Create one spec per function you test.
+* Use the [Arrange/Act/Assert](https://automationpanda.com/2020/07/07/arrange-act-assert-a-pattern-for-writing-good-tests/) test pattern.
+* Use the absolut paths of built-in programs (`/bin/echo` `/bin/rm` `/bin/touch` etc) to avoid mistakenly using a mock function.
+* Invoke a subshell for functions that will throw errors (wrap the function call in parentheses).
+* Override functions that you want to mock -- it will be reset in the next test since all tests run in their own subshells.
