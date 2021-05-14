@@ -24,7 +24,7 @@ services:
 
 Default: `tgz`
 
-The type of archive you want your backups to be stored using.
+The type of archive you want your backups to be stored using. If you need to keep permissions on your backups intact, use the `tgz` archive type, which is the default one.
 
 Should be one of the following: `tgz` `zip` `rar` `7z`
 
