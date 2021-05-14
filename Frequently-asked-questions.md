@@ -4,9 +4,7 @@ Use the [[ TZ | Environment-variables#tz ]] environment variable.
 
 ## Can I speed up the archiving of backups?
 
-Backups are first written to `/tmp/backup` before moved to the backup folder.
-
-Use `tmpfs` mounts on `/tmp/backup` to speed up the backup process.
+Backups are first written to `/tmp/backup` before moved to the backup folder. If you have enough memory to store your backups temporarily in memory before moving them to their final destination, you can mount a `tmpfs` in-memory filesystem at `/tmp/backup` to speed things up.
 
 ```
 version: '3'
