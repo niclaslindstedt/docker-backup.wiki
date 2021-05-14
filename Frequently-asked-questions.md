@@ -1,6 +1,10 @@
-## How do I change the timezone? My backups get the wrong timestamp
+## My backups get the wrong timestamp. How do I change the timezone?
 
 Use the [[ TZ | Environment-variables#tz ]] environment variable.
+
+## How do I keep permissions after restoring a backup?
+
+To keep permissions, you need to set [[ ARCHIVE_TYPE | Environment-variables#archive_type ]] to `tgz`
 
 ## Can I speed up the archiving of backups?
 
