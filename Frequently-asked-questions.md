@@ -16,5 +16,5 @@ services:
   backup:
     ...
     tmpfs:
-      - /tmp/backup
+      - /tmp/backup:mode=700,uid=1000,gid=1000
 ```
