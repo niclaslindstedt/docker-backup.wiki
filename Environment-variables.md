@@ -1,3 +1,40 @@
+### Index
+
+* [[ General | Environment-variables#general ]]
+  * [[ ARCHIVE_TYPE | Environment-variables#archive_type ]]
+  * [[ MINIMUM_FREE_SPACE | Environment-variables#minimum_free_space ]]
+  * [[ TZ | Environment-variables#tz ]]
+  * [[ ASSUME_YES | Environment-variables#assume_yes ]]
+* [[ Scheduling | Environment-variables#scheduling ]]
+  * [[ CRON_BACKUP | Environment-variables#cron_backup ]]
+  * [[ CRON_LTS | Environment-variables#cron_lts ]]
+  * [[ CRON_PRUNE | Environment-variables#cron_prune ]]
+* [[ Backup pruning | Environment-variables#backup-pruning ]]
+  * [[ ENABLE_LTS | Environment-variables#enable_lts ]]
+  * [[ ENABLE_PRUNE | Environment-variables#enable_prune ]]
+  * [[ KEEP_BACKUPS_FOR_DAYS | Environment-variables#keep_backups_for_days ]]
+  * [[ KEEP_DAILY_AFTER_HOURS | Environment-variables#keep_daily_after_hours ]]
+  * [[ KEEP_WEEKLY_AFTER_DAYS | Environment-variables#keep_weekly_after_days ]]
+  * [[ KEEP_MONTHLY_AFTER_WEEKS | Environment-variables#keep_monthly_after_weeks ]]
+  * [[ KEEP_LTS_FOR_MONTHS | Environment-variables#keep_lts_for_months ]]
+* [[ Encryption | Environment-variables#encryption ]]
+  * [[ ENCRYPT_ARCHIVES | Environment-variables#encrypt_archives ]]
+  * [[ ENCRYPTION_PASSWORD | Environment-variables#encryption_password ]]
+  * [[ ENCRYPTION_ALGORITHM | Environment-variables#encryption_algorithm ]]
+* [[ Integrity | Environment-variables#integrity ]]
+  * [[ CREATE_CHECKSUMS | Environment-variables#create_checksums ]]
+  * [[ VERIFY_CHECKSUMS | Environment-variables#verify_checksums ]]
+* [[ Container management | Environment-variables#container-management ]]
+  * [[ PROJECT_NAME | Environment-variables#project_name ]]
+  * [[ PAUSE_CONTAINERS | Environment-variables#pause_containers ]]
+* [[ Verbosity | Environment-variables#container-management ]]
+  * [[ VERBOSE | Environment-variables#verbose ]]
+  * [[ DEBUG | Environment-variables#debug ]]
+
+***
+
+# Introduction
+
 Settings in `docker-backup` are changed using environment variables.
 
 To change an environment variable, simply assign it a new value in the `environment:` section of your `docker-compose.yml`.
