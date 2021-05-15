@@ -145,21 +145,13 @@ An encrypted backup will have an `.enc` file extension.
 
 If you're using encryption (above), you need to set a password. Keep in mind that this password will currently be stored in clear text on your backup host. Encrypting backups is currently mainly a way of protecting them if you keep them stored in a different location (e.g. long-term storage in S3).
 
-## `ENCRYPTION_PROGRAM`
-
-Default: `gnupg`
-
-The program used for encryption.
-
-This is either `gnupg` or `openssl` (not recommended, but kept for compatibility reasons).
-
 ## `ENCRYPTION_ALGORITHM`
 
 Default: `AES256`
 
-The encryption algorithm used by gnupg to encrypt files. This is only used when `ENCRYPTION_PROGRAM` is set to `gnupg`.
+The encryption algorithm used to encrypt files.
 
-One of `IDEA`,`3DES`,`CAST5`,`BLOWFISH`,`AES`,`AES192`,`AES256`,`TWOFISH`,`CAMELLIA128`,`CAMELLIA192`,`CAMELLIA256`.
+Should be one of the following: `IDEA`,`3DES`,`CAST5`,`BLOWFISH`,`AES`,`AES192`,`AES256`,`TWOFISH`,`CAMELLIA128`,`CAMELLIA192`,`CAMELLIA256`.
 
 # Integrity
 
