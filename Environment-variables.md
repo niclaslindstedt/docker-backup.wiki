@@ -145,13 +145,15 @@ An encrypted backup will have an `.enc` file extension.
 
 If you're using encryption (above), you need to set a password. Keep in mind that this password will currently be stored in clear text on your backup host. Encrypting backups is currently mainly a way of protecting them if you keep them stored in a different location (e.g. long-term storage in S3).
 
+This variable needs to be at least 30 characters long if used. Turn this check off by setting `SKIP_PASSWORD_LENGTH_CHECK` to `false`.
+
 ## `ENCRYPTION_ALGORITHM`
 
 Default: `AES256`
 
 The encryption algorithm used to encrypt files.
 
-Should be one of the following: `IDEA`,`3DES`,`CAST5`,`BLOWFISH`,`AES`,`AES192`,`AES256`,`TWOFISH`,`CAMELLIA128`,`CAMELLIA192`,`CAMELLIA256`
+Should be one of the following: `IDEA` `CAST5` `BLOWFISH` `AES256` `TWOFISH` `CAMELLIA256`
 
 # Integrity
 
