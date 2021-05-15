@@ -1,3 +1,13 @@
+## How do I decrypt an encrypted backup if I no longer use docker-backup?
+
+First make sure you have `gnupg2` installed (try `sudo apt install gnupg2`).
+
+Then decrypt it like this:
+
+```
+gpg2 --batch --passphrase "<PASSWORD>" --o <OUTPUT FILENAME> --decrypt <BACKUP NAME>
+```
+
 ## My backups get the wrong timestamp. How do I change the timezone?
 
 Use the [[ TZ | Environment-variables#tz ]] environment variable.
