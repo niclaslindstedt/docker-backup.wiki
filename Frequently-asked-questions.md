@@ -17,10 +17,10 @@ First, install cksfv with `sudo apt install cksfv`
 Then verify an sfv checksum like this:
 
 ```
-cksfv -g <SFV FILE>
+cksfv -g <SFV FILENAME>
 ```
 
-If it tells you `Everything OK` then the file is valid.
+If it tells you `Everything OK` then the file is intact and valid.
 
 ## My backups get the wrong timestamp. How do I change the timezone?
 
