@@ -17,7 +17,7 @@
   * [[ KEEP_WEEKLY_AFTER_DAYS | Environment-variables#keep_weekly_after_days ]]
   * [[ KEEP_MONTHLY_AFTER_WEEKS | Environment-variables#keep_monthly_after_weeks ]]
   * [[ KEEP_LTS_FOR_MONTHS | Environment-variables#keep_lts_for_months ]]
-* [[ Encryption | Environment-variables#encryption ]]
+* [[ Backup encryption | Environment-variables#backup-encryption ]]
   * [[ ENCRYPT_ARCHIVES | Environment-variables#encrypt_archives ]]
   * [[ ENCRYPTION_PASSWORD | Environment-variables#encryption_password ]]
   * [[ ENCRYPTION_ALGORITHM | Environment-variables#encryption_algorithm ]]
@@ -165,7 +165,7 @@ The amount of months to keep long-term backups.
 
 If this is set to e.g. `12`, the long-term backups in `/lts` will be kept for a maximum of 12 months, and then they will be deleted.
 
-# Encryption
+# Backup encryption
 
 If you're storing your backups on systems that you do not trust, you should definitely encrypt your backups.
 
