@@ -72,7 +72,6 @@ Default: `0 3 * * *` (at 3:00 am every day)
 
 The cron schedule that triggers the `prune` script, which will purge old backups (as determined by `KEEP_BACKUPS_FOR_DAYS`) and prune backups from the long-term storage, configured using the environment variables below.
 
-
 # Backup pruning
 
 To efficiently use your disk space, you might want to prune your older backups so that you don't keep one backup per hour for backups that are years old.
@@ -175,7 +174,7 @@ Enables the verification of checksums (when available). If a checksum is not val
 
 If you're running a database or similar, you might want the backup script to stop the database container before performing a backup.
 
-This functionality is experimental and should _not_ be used for production systems.
+This functionality is only supported by the `-docker` tagged images (e.g. `latest-docker`).
 
 ## `PROJECT_NAME`
 
