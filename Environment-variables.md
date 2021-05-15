@@ -21,13 +21,13 @@
   * [[ ENCRYPT_ARCHIVES | Environment-variables#encrypt_archives ]]
   * [[ ENCRYPTION_PASSWORD | Environment-variables#encryption_password ]]
   * [[ ENCRYPTION_ALGORITHM | Environment-variables#encryption_algorithm ]]
-* [[ Integrity | Environment-variables#integrity ]]
+* [[ Backup integrity | Environment-variables#backup-integrity ]]
   * [[ CREATE_CHECKSUMS | Environment-variables#create_checksums ]]
   * [[ VERIFY_CHECKSUMS | Environment-variables#verify_checksums ]]
 * [[ Container management | Environment-variables#container-management ]]
   * [[ PROJECT_NAME | Environment-variables#project_name ]]
   * [[ PAUSE_CONTAINERS | Environment-variables#pause_containers ]]
-* [[ Verbosity | Environment-variables#container-management ]]
+* [[ Verbosity | Environment-variables#verbosity ]]
   * [[ VERBOSE | Environment-variables#verbose ]]
   * [[ DEBUG | Environment-variables#debug ]]
 
@@ -191,7 +191,7 @@ The encryption algorithm used to encrypt files.
 
 Should be one of the following: `IDEA` `CAST5` `BLOWFISH` `AES256` `TWOFISH` `CAMELLIA256`
 
-# Integrity
+# Backup integrity
 
 To make sure your backups have intact integrity, you should enable the creation and verification of checksums.
 
