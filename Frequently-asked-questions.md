@@ -11,7 +11,7 @@ To keep permissions, you need to set [[ ARCHIVE_TYPE | Environment-variables#arc
 Backups are first written to `/tmp/backup` before moved to the backup folder. If you have enough memory to store your backups temporarily in memory before moving them to their final destination, you can mount a `tmpfs` in-memory filesystem at `/tmp/backup` to speed things up.
 
 ```
-version: '3'
+version: "3.7"
 
 services:
   ...
