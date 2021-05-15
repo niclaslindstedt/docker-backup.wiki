@@ -1,6 +1,6 @@
 ## How do I decrypt an encrypted backup if I no longer use docker-backup?
 
-First make sure you have `gnupg2` installed (try `sudo apt install gnupg2`).
+First, install gnupg2 with `sudo apt install gnupg2`
 
 Then decrypt it like this:
 
@@ -9,6 +9,18 @@ gpg2 --batch --passphrase "<PASSWORD>" --o <OUTPUT FILENAME> --decrypt <BACKUP N
 ```
 
 GnuPG will detect what algorithm was used for encryption, so you do not need to specify algorithm.
+
+## How do I verify a sfv checksum if I no longer use docker-backup?
+
+First, install cksfv with `sudo apt install cksfv`
+
+Then verify an sfv checksum like this:
+
+```
+cksfv -g <SFV FILE>
+```
+
+If it tells you `Everything OK` then the file is valid.
 
 ## My backups get the wrong timestamp. How do I change the timezone?
 
