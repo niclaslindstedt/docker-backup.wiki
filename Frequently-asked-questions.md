@@ -8,6 +8,8 @@ Then decrypt it like this:
 gpg2 --batch --passphrase "<PASSWORD>" --o <OUTPUT FILENAME> --decrypt <BACKUP NAME>
 ```
 
+GnuPG will detect what algorithm was used for encryption, so you do not need to specify algorithm.
+
 ## My backups get the wrong timestamp. How do I change the timezone?
 
 Use the [[ TZ | Environment-variables#tz ]] environment variable.
