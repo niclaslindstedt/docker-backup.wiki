@@ -137,7 +137,7 @@ If you're storing your backups on systems that you do not trust, you should defi
 
 Default: `false`
 
-Set this to `true` if you want to have your backups encrypted with AES-256 CBC encryption. If you want to restore your backups, you should use the `restore` script, and _do not change the filename of your backup_ or the system might not automatically understand that your backup was encrypted during backup.
+Set this to `true` if you want to have your backups encrypted after being compressed. If you want to restore your backups, you should use the `restore` script, and _do not change the filename of your backup_ or the system might not automatically understand that your backup was encrypted during backup.
 
 An encrypted backup will have an `.enc` file extension.
 
