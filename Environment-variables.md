@@ -87,7 +87,7 @@ Default: `false`
 
 Set to `true` if you don't want the scripts to ask for your confirmation, e.g. when restoring a backup.
 
-Useful for automation.
+Useful for automation, e.g. if you want to restore something through a script and don't want to interact with the restore script.
 
 # Scheduling
 
