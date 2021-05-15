@@ -5,7 +5,7 @@ To change an environment variable, simply assign it a new value in the `environm
 Example of how to set the `CREATE_CHECKSUMS` environment variable to `false`:
 
 ```
-version: '3'
+version: "3.7"
 
 services:
   backup:
@@ -151,7 +151,7 @@ Default: `AES256`
 
 The encryption algorithm used to encrypt files.
 
-Should be one of the following: `IDEA`,`3DES`,`CAST5`,`BLOWFISH`,`AES`,`AES192`,`AES256`,`TWOFISH`,`CAMELLIA128`,`CAMELLIA192`,`CAMELLIA256`.
+Should be one of the following: `IDEA`,`3DES`,`CAST5`,`BLOWFISH`,`AES`,`AES192`,`AES256`,`TWOFISH`,`CAMELLIA128`,`CAMELLIA192`,`CAMELLIA256`
 
 # Integrity
 
