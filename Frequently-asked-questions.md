@@ -5,7 +5,7 @@ First, install gnupg2 with `sudo apt install gnupg2`
 Then decrypt it like this:
 
 ```
-gpg2 --batch --passphrase "<PASSWORD>" --o <OUTPUT FILENAME> --decrypt <BACKUP NAME>
+gpg2 --batch --passphrase "<PASSWORD>" -o <OUTPUT FILENAME> --decrypt <BACKUP NAME>
 ```
 
 GnuPG will detect what algorithm was used for encryption, so you do not need to specify algorithm.
