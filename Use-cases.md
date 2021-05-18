@@ -1,6 +1,9 @@
+
 # Backup files from a Docker volume
 
 You have a Docker volume that you want to backup, but you can't/won't add the docker-backup image to that compose file.
+
+<details>
 
 ## Solution
 
@@ -24,9 +27,13 @@ volumes:
 
 The backup container will then create backups of the `nginx-volume` according to the [[ cron schedule | Environment-variables#scheduling ]] and place them in the `/mnt/data/backups` folder. The backups will then be copied (and pruned) for long-term storage to `/mnt/nas/backups`.
 
+</details>
+
 # Backup files from another container
 
 You have files inside a Docker container that you would like to backup.
+
+<details>
 
 ## Solution
 
@@ -56,9 +63,13 @@ volumes:
 
 The backup container will then create backups of the `nginx-volume` according to the [[ cron schedule | Environment-variables#scheduling ]] and place them in the `/mnt/data/backups` folder. The backups will then be copied (and pruned) for long-term storage to `/mnt/nas/backups`.
 
+</details>
+
 # Backup files from your host computer
 
 You have files on your host computer that you wish to backup.
+
+<details>
 
 ## Solution
 
@@ -78,9 +89,13 @@ services:
 
 The backup container will then create backups of the `/home/niclas/Documents` folder according to the [[ cron schedule | Environment-variables#scheduling ]] and place them in the `/mnt/data/backups` folder. The backups will then be copied (and pruned) for long-term storage to `/mnt/nas/backups`.
 
+</details>
+
 # Backup files to an S3 bucket
 
 You want your long-term storage backups to be backed up to an S3 bucket instead of being copied to a local folder.
+
+<details>
 
 ## Solution
 
@@ -113,9 +128,13 @@ volumes:
 
 This will read settings from the `.env` file (make a copy of `.env.example` and change the values).
 
+</details>
+
 # Backup files to an FTP server
 
 You want your long-term storage backups to be backed up to an FTP server instead of being copied to a local folder.
+
+<details>
 
 ## Solution
 
@@ -148,9 +167,13 @@ volumes:
 
 This will only work if the FTP server's root folders match the folders in the `/volumes` directory.
 
+</details>
+
 # Pause other Docker containers during backup
 
 You want to pause other Docker containers during startup to prevent files from being written to the volume while backing up.
+
+<details>
 
 ## Solution
 
@@ -179,3 +202,5 @@ services:
       - ./data:/volumes/sample-app
       - /var/run/docker.sock:/var/run/docker.sock # to be able to shut down other containers
 ```
+
+</details>
