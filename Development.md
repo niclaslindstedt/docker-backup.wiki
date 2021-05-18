@@ -3,41 +3,44 @@ If you want to help out with development, this page will describe how you can co
 ## Project structure
 
 ```
-lib/                           # contains most of the actual code
-  backup/                      # contains the functions used by the backup.sh script
-  common/                      # contains most of the functions used by the different scripts
-  entrypoint/                  # contains the functions used by the entrypoint.sh script
-  prune/                       # contains the functions used by the prune.sh script
-  store/                       # contains the functions used by the store.sh script
-tests/                         # contains the testing suite
-  specs/                       # contains the test specifications (ordered by tested functions mostly)
-samples/                       # contains docker-compose files to demonstrate functionality
+.github/scripts/                      # contains scripts related to continuous integration/deployment
+docker/                               # contains dockerfiles and compose files
+lib/                                  # contains most of the actual code
+  backup/                             # contains the functions used by the backup.sh script
+  common/                             # contains most of the functions used by the different scripts
+  entrypoint/                         # contains the functions used by the entrypoint.sh script
+  prune/                              # contains the functions used by the prune.sh script
+  store/                              # contains the functions used by the store.sh script
+tests/                                # contains the testing suite
+  specs/                              # contains the test specifications (ordered by tested functions mostly)
+samples/                              # contains docker-compose files to demonstrate functionality
 ```
 
 Here are some key files you need to take note of:
 
 ```
-lib/common/_common.sh          # functions that are used by most functions/scripts
-lib/common/_constants.sh       # useful constants that can be used in e.g. time calculations
-lib/entrypoint/cronjobs.sh     # this is where cron jobs are setup during startup
-lib/entrypoint/permissions.sh  # this is where we verify we have the correct permissions
-lib/entrypoint/settings.sh     # this is where we list settings on startup -- update if you add more settings
-tests/assertions.sh            # test assertions -- update if you need more assertions
-tests/common.sh                # common test functionality
-tests/run-tests.sh             # entrypoint for running tests
-tests/specs/__helpers.sh.      # functions that are run before each test -- update if you need more setup for all tests
-docker-compose.test.yml        # the compose file used for running tests
-docker-compose.yml             # the compose file used for trying out new functionality
-Dockerfile                     # the Dockerfile used for building images and running tests
-run-tests.sh                   # the entrypoint to running tests locally
+.github/scripts/test.sh               # the script runner (called by run-tests.sh)
+docker/docker-compose.test.yml        # the compose file used for running tests
+docker/docker-compose.test.alpine.yml # the compose file used for running tests
+docker/docker-compose.yml             # the compose file used for trying out new functionality
+docker/Dockerfile                     # the Dockerfile used for building images and running tests
+lib/common/_common.sh                 # functions that are used by most functions/scripts
+lib/common/_constants.sh              # useful constants that can be used in e.g. time calculations
+lib/entrypoint/cronjobs.sh            # this is where cron jobs are setup during startup
+lib/entrypoint/permissions.sh         # this is where we verify we have the correct permissions
+lib/entrypoint/settings.sh            # this is where we list settings on startup -- update if you add more settings
+tests/assertions.sh                   # test assertions -- update if you need more assertions
+tests/common.sh                       # common test functionality
+tests/run-tests.sh                    # entrypoint for running tests
+tests/specs/__helpers.sh.             # functions that are run before each test -- update if you need more setup for all tests
 ```
 
 When developing, you might want to create the following folders:
 
 ```
-backups/                       # used by some test compose files for storing backups
-data/                          # used by some test compose files for storing data
-lts/                           # used by some test compose files for long-term storage
+backups/                              # used by some test compose files for storing backups
+data/                                 # used by some test compose files for storing data
+lts/                                  # used by some test compose files for long-term storage
 ```
 
 Make sure you (the main user with uid:gid of 1000:1000) have read & write access to these folders.
