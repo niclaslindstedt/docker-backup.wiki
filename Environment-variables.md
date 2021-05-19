@@ -28,7 +28,7 @@
   * [[ PROJECT_NAME | Environment-variables#project_name ]]
   * [[ PAUSE_CONTAINERS | Environment-variables#pause_containers ]]
 * [[ Verbosity | Environment-variables#verbosity ]]
-  * [[ VERBOSE | Environment-variables#verbose ]]
+  * [[ LOG_LEVEL | Environment-variables#log_level ]]
   * [[ DEBUG | Environment-variables#debug ]]
 
 ***
@@ -231,11 +231,11 @@ If this is set to e.g. `mysql, game-engine` it will pause containers `mysql` and
 
 The following variables adjust the amount of information that is sent to the standard output.
 
-## `VERBOSE`
+## `LOG_LEVEL`
 
-Default: `false`
+Default: `2`
 
-Set to `true` to enable extra verbose logging. This will be useful only for helping in understanding the backup process.
+Set to a value between `1` and `5`, where `5` is the most verbose. If you want to understand more of what is happening during the backup process, try increasing this number.
 
 ## `DEBUG`
 
