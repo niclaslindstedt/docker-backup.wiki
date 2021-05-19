@@ -235,7 +235,7 @@ The following variables adjust the amount of information that is sent to the sta
 
 Default: `2`
 
-Set to a value between `1` and `5`, where `5` is the most verbose. If you want to understand more of what is happening during the backup process, try increasing this number.
+Set to a value between `0` and `5`, `0` gives you the bare essentials and `5` is the most verbose. If you want to understand more of what is happening during the backup process, try increasing this number.
 
 ## `DEBUG`
 
