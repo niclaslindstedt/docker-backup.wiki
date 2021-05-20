@@ -45,6 +45,12 @@ lts/                                  # used by some test compose files for long
 
 Make sure you (the main user with uid:gid of 1000:1000) have read & write access to these folders.
 
+## Install hooks
+
+Run `yarn` in the project root to install the pre-commit and pre-push hooks.
+
+These will protect you from writing bad commit messages and pushing to the wrong branches.
+
 You are now ready for development.
 
 ## Development
