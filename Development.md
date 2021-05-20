@@ -4,6 +4,7 @@ If you want to help out with development, this page will describe how you can co
 
 ```
 .github/scripts/                      # contains scripts related to continuous integration/deployment
+.husky/                               # contains hook scripts to prevent user mistakes when committing/pushing
 docker/                               # contains dockerfiles and compose files
 lib/                                  # contains most of the actual code
   backup/                             # contains the functions used by the backup.sh script
