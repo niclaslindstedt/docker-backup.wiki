@@ -1,6 +1,4 @@
-Welcome to the docker-backup wiki.
-
-Please visit one of the following pages for more information.
+Welcome to the docker-backup wiki! Please visit one of the following pages for more information.
 
 Page | Description
 --- | ---
