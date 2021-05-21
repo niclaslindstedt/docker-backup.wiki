@@ -160,7 +160,7 @@ services:
 
 volumes:
   ftp-volume:
-    extenal: true
+    external: true
 ```
 
 ## Limitations
