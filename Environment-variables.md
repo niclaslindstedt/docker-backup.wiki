@@ -26,6 +26,10 @@
   * [[ VERIFY_CHECKSUMS | Environment-variables#verify_checksums ]]
   * [[ CREATE_SIGNATURES | Environment-variables#create_signatures ]]
   * [[ VERIFY_SIGNATURES | Environment-variables#verify_signatures ]]
+  * [[ GPG_KEY_PASSPHRASE | Environment-variables#gpg_key_passphrase ]]
+  * [[ GPG_KEY_LENGTH | Environment-variables#gpg_key_length ]]
+  * [[ GPG_KEY_NAME | Environment-variables#gpg_key_name ]]
+  * [[ GPG_KEY_EMAIL | Environment-variables#gpg_key_email ]]
 * [[ Container management | Environment-variables#container-management ]]
   * [[ PROJECT_NAME | Environment-variables#project_name ]]
   * [[ PAUSE_CONTAINERS | Environment-variables#pause_containers ]]
@@ -220,6 +224,32 @@ Enables the creation of signatures (`.sig` files) during backup. Will create a `
 Default: `false`
 
 Enables the verification of signatures (when available). If a signature is not valid, the backup will not be restored, since the checksum file has likely been tampered with (and thus also your backup file).
+
+## `GPG_KEY_PASSPHRASE`
+
+The passphrase used to create signatures.
+
+This is either your own GPG key passphrase, or the one that is used to generate a new GPG key for signatures.
+
+Make it long and safe (30+ characters).
+
+## `GPG_KEY_LENGTH`
+
+default: `2048`
+
+The length of the GPG key (DSA). Either `2048` or `4096`. Only applicable when you do not provide your own GPG key.
+
+## `GPG_KEY_NAME`
+
+default: `docker-backup`
+
+The name used for generating a GPG key for signatures. Only applicable when you do not provide your own GPG key.
+
+## `GPG_KEY_EMAIL`
+
+default: `docker.backup@example.com`
+
+The e-mail used for generating a GPG key for signatures. Only applicable when you do not provide your own GPG key.
 
 # Container management
 
