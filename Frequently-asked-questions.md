@@ -29,11 +29,13 @@ Now enter the `./gpg` folder on your host and type:
 ```
 gpg2 --batch --import signing_key.asc
 ```
+
 </details>
 
 ## How do I verify a signature if I no longer use docker-backup?
 
 <details>
+
 ```
 gpg2 --verify <backup name>.sfv.sig <backup name>.sfv
 ```
@@ -84,4 +86,5 @@ services:
     tmpfs:
       - /tmp/backup:mode=700,uid=1000,gid=1000
 ```
+
 </details>
