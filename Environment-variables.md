@@ -19,14 +19,16 @@
   * [[ KEEP_LTS_FOR_MONTHS | Environment-variables#keep_lts_for_months ]]
 * [[ Backup encryption | Environment-variables#backup-encryption ]]
   * [[ ENCRYPT_ARCHIVES | Environment-variables#encrypt_archives ]]
-  * [[ ENCRYPTION_PASSWORD | Environment-variables#encryption_password ]]
+  * [[ ENCRYPTION_PASSPHRASE | Environment-variables#encryption_passphrase ]]
   * [[ ENCRYPTION_ALGORITHM | Environment-variables#encryption_algorithm ]]
 * [[ Backup integrity | Environment-variables#backup-integrity ]]
   * [[ CREATE_CHECKSUMS | Environment-variables#create_checksums ]]
   * [[ VERIFY_CHECKSUMS | Environment-variables#verify_checksums ]]
   * [[ CREATE_SIGNATURES | Environment-variables#create_signatures ]]
   * [[ VERIFY_SIGNATURES | Environment-variables#verify_signatures ]]
-  * [[ GPG_KEY_PASSPHRASE | Environment-variables#gpg_key_passphrase ]]
+  * [[ SIGNING_KEY | Environment-variables#signing_key ]]
+  * [[ SIGNING_PASSPHRASE | Environment-variables#signing_passphrase ]]
+  * [[ GENERATE_GPG_KEY | Environment-variables#generate_gpg_key ]]
   * [[ GPG_KEY_LENGTH | Environment-variables#gpg_key_length ]]
   * [[ GPG_KEY_NAME | Environment-variables#gpg_key_name ]]
   * [[ GPG_KEY_EMAIL | Environment-variables#gpg_key_email ]]
@@ -183,11 +185,11 @@ Set this to `true` if you want to have your backups encrypted after being compre
 
 An encrypted backup will have an `.enc` file extension.
 
-## `ENCRYPTION_PASSWORD`
+## `ENCRYPTION_PASSPHRASE`
 
-If you're using encryption (above), you need to set a password. Keep in mind that this password will currently be stored in clear text on your backup host. Encrypting backups is currently mainly a way of protecting them if you keep them stored in a different location (e.g. long-term storage in S3).
+If you're using encryption (above), you need to set a passphrase. Keep in mind that this passphrase will currently be stored in clear text on your backup host. Encrypting backups is currently mainly a way of protecting them if you keep them stored in a different location (e.g. long-term storage in S3).
 
-This variable needs to be at least 30 characters long if used. Turn this check off by setting `SKIP_PASSWORD_LENGTH_CHECK` to `false`.
+This variable needs to be at least 30 characters long if used. Turn this check off by setting `SKIP_PASSPHRASE_LENGTH_CHECK` to `false`.
 
 ## `ENCRYPTION_ALGORITHM`
 
@@ -225,13 +227,25 @@ Default: `false`
 
 Enables the verification of signatures (when available). If a signature is not valid, the backup will not be restored, since the checksum file has likely been tampered with (and thus also your backup file).
 
-## `GPG_KEY_PASSPHRASE`
+## `SIGNING_KEY`
+
+default: `signing_key.asc`
+
+The name of the signing key to use (or generate).
+
+This is either your own GPG key passphrase, or the one that is used to generate a new GPG key for signatures.
+
+## `SIGNING_PASSPHRASE`
 
 The passphrase used to create signatures.
 
 This is either your own GPG key passphrase, or the one that is used to generate a new GPG key for signatures.
 
-Make it long and safe (30+ characters).
+## `GENERATE_GPG_KEY`
+
+default: `false`
+
+Whether to generate a gpg key if none is provided or not.
 
 ## `GPG_KEY_LENGTH`
 
