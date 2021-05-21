@@ -177,6 +177,8 @@ You want to pause other Docker containers during startup to prevent files from b
 
 ## Solution
 
+First off, you need to use the `-docker` image tag of docker-backup.
+
 Set the [[ PROJECT_NAME | Environment-variables#project_name ]] and [[ PAUSE_CONTAINERS | Environment-variables#pause_containers ]] variables to match your compose project name (i.e. the folder that contains the `docker-compose.yml` file you are running) and the names of the services you want to pause.
 
 You will also need to mount `/var/run/docker.sock` at `/var/run/docker.sock` as seen below in the `volumes` section.
@@ -194,13 +196,46 @@ services:
       - ./data:/data # host-mounted folder
 
   backup:
-    image: niclaslindstedt/docker-backup:latest
+    image: niclaslindstedt/docker-backup:latest-docker
     environment:
       - PROJECT_NAME=docker-backup # should be set to the parent folder of the compose file (this file)
       - PAUSE_CONTAINERS=sample-app # these containers will be paused
     volumes:
       - ./data:/volumes/sample-app
       - /var/run/docker.sock:/var/run/docker.sock # to be able to shut down other containers
+```
+
+</details>
+
+# Use own GPG key for signatures
+
+You have your own GPG key you would like to use to sign your backups' checksum files.
+
+<details>
+
+## Solution
+
+Set the environment variable `SIGNING_KEY` to match your GPG key name (or use the default of `signing_key.asc`).
+
+Set the key's passphrase using the environment variable `SIGNING_PASSPHRASE`
+
+Mount the signing key at `/gpg/signing_key.asc` (or whatever you used for `SIGNING_KEY`).
+
+```
+version: "3.7"
+
+services:
+  backup:
+    image: niclaslindstedt/docker-backup:latest
+    environment:
+      - SIGNING_KEY=mykey.asc
+      - SIGNING_PASSPHRASE=mys3cret
+      - CREATE_CHECKSUMS=true
+      - VERIFY_CHECKSUMS=true
+      - CREATE_SIGNATURES=true
+      - VERIFY_SIGNATURES=true
+    volumes:
+      - /path/to/key.asc:/gpg/mykey.asc
 ```
 
 </details>
