@@ -169,6 +169,34 @@ This will only work if the FTP server's root folders match the folders in the `/
 
 </details>
 
+# Send notifications on important events
+
+You want to be sent notifications when something important happens.
+
+<details>
+
+## Solution
+
+First, you need to create a Discord webhook or Slack webhook integration.
+
+Then, simply modify your docker-compose to contain the following:
+
+```
+version: "3.7"
+
+services:
+  backup:
+    image: niclaslindstedt/docker-backup:latest
+    environment:
+      - SEND_NOTIFICATIONS=true
+      - SLACK_WEBHOOK_URL=https://... # your Slack webhook url
+      - DISCORD_WEBHOOK_URL=https://... # your Discord webhook url
+```
+
+You can send notifications to both Slack and Discord, or just one of them.
+
+</details>
+
 # Pause other Docker containers during backup
 
 You want to pause other Docker containers during startup to prevent files from being written to the volume while backing up.
