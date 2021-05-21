@@ -24,6 +24,8 @@
 * [[ Backup integrity | Environment-variables#backup-integrity ]]
   * [[ CREATE_CHECKSUMS | Environment-variables#create_checksums ]]
   * [[ VERIFY_CHECKSUMS | Environment-variables#verify_checksums ]]
+  * [[ CREATE_SIGNATURES | Environment-variables#create_signatures ]]
+  * [[ VERIFY_SIGNATURES | Environment-variables#verify_signatures ]]
 * [[ Container management | Environment-variables#container-management ]]
   * [[ PROJECT_NAME | Environment-variables#project_name ]]
   * [[ PAUSE_CONTAINERS | Environment-variables#pause_containers ]]
@@ -205,7 +207,19 @@ Enables the creation of checksums (`.sfv` files) during backup. Will create an `
 
 Default: `true`
 
-Enables the verification of checksums (when available). If a checksum is not valid, the backup will not be restored (to prevent it messing up your data).
+Enables the verification of checksums (when available). If a checksum is not valid, the backup will not be restored (to prevent it messing up your data). This is to ensure that the files haven't been damaged during transmission.
+
+## `CREATE_SIGNATURES`
+
+Default: `false`
+
+Enables the creation of signatures (`.sig` files) during backup. Will create a `.sig` file for each of the `.sfv` checksum file that is generated.
+
+## `VERIFY_SIGNATURES`
+
+Default: `false`
+
+Enables the verification of signatures (when available). If a signature is not valid, the backup will not be restored, since the checksum file has likely been tampered with (and thus also your backup file).
 
 # Container management
 
