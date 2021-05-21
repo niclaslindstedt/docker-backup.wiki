@@ -9,7 +9,7 @@ You have a Docker volume that you want to backup, but you can't/won't add the do
 
 Create a new `docker-compose.yml` file and reference the volume using `external: true`.
 
-```
+```yml
 version: "3.7"
 
 services:
@@ -41,7 +41,7 @@ You will first need to create a Docker volume and mount it to that container.
 
 In the (stripped-down) example below, we add a volume called `nginx-config` inside `/etc/nginx`.
 
-```
+```yml
 version: "3.7"
 
 services:
@@ -75,7 +75,7 @@ You have files on your host computer that you wish to backup.
 
 Create a new `docker-compose.yml` file and mount the host folder into the backup container.
 
-```
+```yml
 version: "3.7"
 
 services:
@@ -101,7 +101,7 @@ You want your long-term storage backups to be backed up to an S3 bucket instead 
 
 Use the [elementar/s3-volume](https://github.com/elementar/docker-s3-volume) image and mount a shared volume:
 
-```
+```yml
 version: "3.7"
 
 services:
@@ -147,7 +147,7 @@ docker volume create -d valuya/curlftpfs:next -o address=<ip:port> -o credential
 
 Now simply mount it at `/lts` in your backup container, and you're done.
 
-```
+```yml
 version: "3.7"
 
 services:
@@ -181,7 +181,7 @@ First, you need to create a Discord webhook or Slack webhook integration.
 
 Then, simply modify your docker-compose to contain the following:
 
-```
+```yml
 version: "3.7"
 
 services:
@@ -213,7 +213,7 @@ You will also need to mount `/var/run/docker.sock` at `/var/run/docker.sock` as 
 
 **CAUTION**: You should only mount the Docker socket if you trust the code you're running. You should inspect this repository before continuing with this.
 
-```
+```yml
 version: "3.7"
 
 services:
@@ -249,7 +249,7 @@ Set the key's passphrase using the environment variable `SIGNING_PASSPHRASE`
 
 Mount the signing key at `/gpg/signing_key.asc` (or whatever you used for `SIGNING_KEY`).
 
-```
+```yml
 version: "3.7"
 
 services:
