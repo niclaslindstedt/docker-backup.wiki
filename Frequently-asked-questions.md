@@ -10,6 +10,24 @@ gpg2 --batch --passphrase "<PASSWORD>" -o <OUTPUT FILENAME> --decrypt <BACKUP NA
 
 GnuPG will detect what algorithm was used for encryption, so you do not need to specify algorithm.
 
+## How do I verify a signature if I no longer use docker-backup?
+
+First, install gnupg2 with `sudo apt install gnupg2`
+
+Then import the `signing_key.asc` that you hopefully saved:
+
+```
+gpg2 --import signing_key.asc
+```
+
+Now verify the `.sig` file:
+
+```
+gpg2 --verify <backup name>.sfv.sig <backup name>.sfv
+```
+
+The signatures are only a verification of the sfv checksum, so you need to have that file as well.
+
 ## How do I verify a sfv checksum if I no longer use docker-backup?
 
 First, install cksfv with `sudo apt install cksfv`
