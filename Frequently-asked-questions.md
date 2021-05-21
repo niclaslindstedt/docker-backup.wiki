@@ -18,7 +18,7 @@ GnuPG will detect what algorithm was used for encryption, so you do not need to 
 
 <details>
 
-The signing key is exported to the `/gpg` folder on startup, so first you need to mount a volume at /gpg to access the key.
+The signing key is exported to the `/gpg` folder on startup, so first you need to mount a volume at `/gpg` to access the key.
 
 In your `docker-compose.yml` file:
 
