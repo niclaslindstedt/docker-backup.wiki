@@ -17,7 +17,7 @@ First, install gnupg2 with `sudo apt install gnupg2`
 Then import the `signing_key.asc` that you hopefully saved:
 
 ```
-gpg2 --import signing_key.asc
+gpg2 --batch --import signing_key.asc
 ```
 
 Now verify the `.sig` file:
