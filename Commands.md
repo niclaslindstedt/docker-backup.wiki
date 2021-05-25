@@ -20,13 +20,15 @@ If you wish to backup a specific folder, simply specify that folder name.
 
 E.g. if you have mounted a folder at `/volumes/nginx-config`, you would issue `backup nginx-config` to backup that folder.
 
-## `store`
+## `store [volume]`
 
-Copies the *latest* backups for each folder in the `/volumes` directory to the long-term storage in the `/lts` directory.
+Copies the *latest* backups for each folder in the `/volumes` directory OR a specific volume (if specified) to the long-term storage in the `/lts` directory.
 
-## `prune`
+## `prune [volume]`
 
 Purges the `/backup` folder for old backups (specified by the [[ KEEP_BACKUPS_FOR_DAYS | Environment-variables#keep_backups_for_days ]] environment variable) and prunes the `/lts` folder according to the [[ prune environment variables | Environment-variables#backup-pruning ]].
+
+If no volume is given, all volume backups are pruned.
 
 ## `restore [volume | backup filename]`
 
